@@ -11,7 +11,11 @@ connectDB();
 const app = express();
 // 3. Middleware
 app.use(cors({
-  origin: ['http://localhost:5173', 'http://10.0.0.89:5173/login'],
+  origin: [
+    'http://localhost:5173',
+    'http://10.0.0.89:5173/login',
+    'https://xpend.vercel.app',
+  ],
   credentials: true,
 }));
 app.use(express.json());           // Parse incoming JSON request bodies
@@ -25,6 +29,10 @@ const PORT = process.env.PORT || 5000;
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/transactions',
   require('./routes/transactionRoutes'));
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+if (process.env.NODE_ENV !== 'production') {
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
+
+module.exports = app;

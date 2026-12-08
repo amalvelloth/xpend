@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { X } from 'lucide-react';
 import api from '../api/axios';
 
@@ -11,6 +11,15 @@ export default function AddTransactionModal({ isOpen, initialType = 'expense', o
     const [category, setCategrory] = useState('Groceries');
     const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
     const [error, setError] = useState('');
+    const [hasSwitched, setHasSwitched] = useState(false);
+
+    useEffect(() => {
+        if (isOpen) setHasSwitched(false);
+    }, [isOpen]);
+    
+    useEffect(() => {
+        if (isOpen) setHasSwitched(false);
+    }, [isOpen]);
 
     if (!isOpen) return null;
 
@@ -36,7 +45,7 @@ export default function AddTransactionModal({ isOpen, initialType = 'expense', o
 
     return (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-end sm:items-center justify-center p-6">
-            <div className="w-full max-w-md bg-white rounded-3xl p-6 space-y-5 shadow-xl">
+            <div className={`w-full max-w-md bg-white rounded-3xl p-6 space-y-5 shadow-xl ${!hasSwitched ? 'animate-modal-up' : ''}`}>
                 <div className="flex items-center justify-between">
                     <h2 className="text-lg font-bold text-[#111114]">Add Transaction</h2>
                     <button
@@ -59,7 +68,10 @@ export default function AddTransactionModal({ isOpen, initialType = 'expense', o
                         <button
                         key={t}
                         type="button"
-                        onClick={() => setType(t)}
+                        onClick={() => {
+                            setHasSwitched(true);
+                            setType(t);
+                        }}
                         className={`relative z-10 rounded-full text-sm capitalize transition-colors cursor-pointer ${
                             type === t
                             ?  'text-[#111114] font-semibold'
@@ -76,7 +88,11 @@ export default function AddTransactionModal({ isOpen, initialType = 'expense', o
                     <p className="text-sm text-red-600 bg-red-50 rounded-2xl px-4 py-2">{error}</p>
                 )}
 
-                <form onSubmit={handleSubmit} className="space-y-3.5">
+                <form key={type} onSubmit={handleSubmit} className={`space-y-3.5 ${ hasSwitched ? type === 'income'
+                    ? 'animate-form-right'
+                    : 'animate-form-left'
+                    : 'animate-modal-up'
+                 }`}>
                     <input
                         type="text"
                         placeholder="Title (eg. Supermart Groceries)"

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import api from '../api/axios';
 import TopHeader from '../components/TopHeader';
 import BalanceSection from '../components/BalanceSection';
@@ -8,6 +8,16 @@ import BottomNav from '../components/BottomNav';
 import AddTransactionModal from '../components/AddTransactionModal';
 
 export default function Dashboard() {
+
+  const QuickActionsRef = useRef(null)
+  const [quickActionsHeight, setQuickActionsHeight] = useState(120);
+
+  useEffect(() => {
+    if (QuickActionsRef.current) {
+      setQuickActionsHeight(QuickActionsRef.current.offsetHeight);
+    }
+  }, []);
+
   const [transactions, setTransactions] = useState([]);
 
   useEffect(() => {
@@ -44,16 +54,21 @@ export default function Dashboard() {
   const [showModal, setShowModal] = useState(false);
 
   return (
-    <div className="min-h-screen bg-white text-[#111114]">
-      <div className="max-w-md mx-auto">
-        <div className="px-6">
+    <div className="h-dvh overflow-hidden bg-white text-[#111114]">
+      <div className="max-w-md mx-auto h-full flex flex-col">
+        <div className="px-6 shrink-0">
           <TopHeader />
           <BalanceSection balance={balance} />
         </div>
 
-        <QuickActions />
+        <div ref={QuickActionsRef} className="relative z-0 shrink-0">
+          <QuickActions />
+        </div>
 
-        <RecentTransactions transactions={formattedTransactions} />
+        <RecentTransactions
+          transactions={formattedTransactions}
+          maxDrag={quickActionsHeight}
+        />
       </div>
 
       <BottomNav active="home" onAdd={() => setShowModal(true)} />

@@ -13,7 +13,7 @@ const app = express();
 app.use(cors({
   origin: [
     'http://localhost:5173',
-    'http://10.0.0.89:5173/login',
+    'http://10.0.0.89:5173',
     'https://xpend.vercel.app',
   ],
   credentials: true,

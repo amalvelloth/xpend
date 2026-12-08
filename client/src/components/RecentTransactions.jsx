@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react';
 import { ShoppingBag, Coffee, Train, Utensils, ArrowDownLeft } from 'lucide-react';
 
 const DEFAULT_TRANSACTIONS = [
@@ -23,15 +24,52 @@ const getCategoryStyle = (category, type) => {
   }
 };
 
-export default function RecentTransactions({ transactions = DEFAULT_TRANSACTIONS }) {
+export default function RecentTransactions({
+  transactions = DEFAULT_TRANSACTIONS,
+  maxDrag = 120,
+}) {
+  const [offsetY, setOffsetY] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const dragRef = useRef({ startY: 0, startOffset: 0 });
+
+  const handlePointerDown = (e) => {
+    setIsDragging(true);
+    dragRef.current = { startY: e.clientY, startOffset: offsetY };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const handlePointerMove = (e) => {
+    if (!isDragging) return;
+    const delta = e.clientY - dragRef.current.startY;
+    const next = Math.min(0, Math.max(-maxDrag, dragRef.current.startOffset + delta));
+    setOffsetY(next);
+  };
+
+  const handlePointerUp = () => {
+    setIsDragging(false);
+    setOffsetY(offsetY < -maxDrag / 2 ? -maxDrag : 0);
+  };
+
   return (
-    <section className="bg-white rounded-t-3xl shadow-[0_-4px_20px_rgba(0,0,0,0.04)] pt-3 px-5 pb-28 space-y-4">
-      {/* Drag Handle */}
-      <div className="w-10 h-1 rounded-full bg-gray-200 mx-auto" />
+    <section
+      style={{ marginTop: `${offsetY}px` }}
+      className={`relative z-10 flex-1 min-h-0 flex flex-col bg-white rounded-t-3xl shadow-[0_-4px_20px_rgba(0,0,0,0.04)] pt-3 px-5 ${
+        isDragging ? '' : 'transition-[margin] duration-300 ease-out'
+      }`}
+    >
+      {/* Drag Handle + Title */}
+      <div
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        className="pt-1 pb-3 shrink-0 cursor-grab active:cursor-grabbing touch-none select-none"
+      >
+        <div className="w-10 h-1 rounded-full bg-gray-200 mx-auto mb-3" />
+        <h2 className="text-base font-semibold text-[#111114]">Latest transaction</h2>
+      </div>
 
-      <h2 className="text-base font-semibold text-[#111114]">Latest transaction</h2>
-
-      <div className="space-y-3">
+      {/* Scrollable transaction list (`overscroll-contain` keeps scroll inside the list) */}
+      <div className="flex-1 overflow-y-auto overscroll-contain space-y-3 pb-28">
         {transactions.map((t) => {
           const { Icon, badge } = getCategoryStyle(t.category, t.type);
           const isIncome = t.type === 'income';

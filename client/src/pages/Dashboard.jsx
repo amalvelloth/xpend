@@ -76,13 +76,15 @@ export default function Dashboard() {
   return (
     <div className="h-dvh overflow-hidden bg-white text-[#111114]">
       <div className="max-w-md mx-auto h-full flex flex-col">
-        <div className="px-6 shrink-0">
-          <TopHeader />
-          <BalanceSection balance={balance} />
-        </div>
+        <div className="bg-gradient-to-b from-purple-100 via-purple-50 to-white">
+          <div className="px-6 shrink-0">
+            <TopHeader />
+            <BalanceSection balance={balance} />
+          </div>
 
-        <div ref={QuickActionsRef} className="relative z-0 shrink-0">
-          <QuickActions categories={categoryCards} />
+          <div ref={QuickActionsRef} className="relative z-0 shrink-0">
+            <QuickActions categories={categoryCards} />
+          </div>
         </div>
 
         <RecentTransactions

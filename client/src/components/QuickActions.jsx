@@ -99,7 +99,7 @@ export default function QuickActions({
                 <div>
                   <p className="text-xs font-medium text-white/90">{title}</p>
                   <p className="text-lg font-bold tracking-tight">
-                    ${amount.toLocaleString('en-US', {
+                    ₹{amount.toLocaleString('en-US', {
                       minimumFractionDigits: 2,
                       maximumFractionDigits: 2,
                     })}

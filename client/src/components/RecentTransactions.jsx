@@ -56,7 +56,7 @@ export default function RecentTransactions({ transactions = DEFAULT_TRANSACTIONS
                   isIncome ? 'text-[#01b84f]' : 'text-[#111114]'
                 }`}
               >
-                {isIncome ? '+' : '-'}${t.amount.toFixed(2)}
+                {isIncome ? '+' : '-'}₹{t.amount.toFixed(2)}
               </span>
             </div>
           );

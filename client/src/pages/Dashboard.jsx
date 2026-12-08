@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { ShoppingCart, Car, Film, Home } from 'lucide-react';
 import api from '../api/axios';
 import TopHeader from '../components/TopHeader';
 import BalanceSection from '../components/BalanceSection';
@@ -6,6 +7,13 @@ import QuickActions from '../components/QuickActions';
 import RecentTransactions from '../components/RecentTransactions';
 import BottomNav from '../components/BottomNav';
 import AddTransactionModal from '../components/AddTransactionModal';
+
+const CATEGORY_CONFIG = [
+  { title: 'Groceries', bg: 'bg-[#9768fe]', lip: 'bg-[#7a46eb]', icon: ShoppingCart },
+  { title: 'Transport', bg: 'bg-[#219ffb]', lip: 'bg-[#1084df]', icon: Car },
+  { title: 'Entertainment', bg: 'bg-[#01b84f]', lip: 'bg-[#00943e]', icon: Film },
+  { title: 'Rent & Utilities', bg: 'bg-[#ff7303]', lip: 'bg-[#d95f00]', icon: Home },
+];
 
 export default function Dashboard() {
 
@@ -51,6 +59,18 @@ export default function Dashboard() {
     }),
   }));
 
+  const categoryCards = CATEGORY_CONFIG.map((cat) => {
+    const total = transactions
+      .filter(
+        (t) =>
+          t.type === 'expense' &&
+          t.category?.toLowerCase() === cat.title.toLowerCase()
+      )
+      .reduce((sum, t) => sum + t.amount, 0);
+
+    return { ...cat, amount: total };
+  })
+
   const [showModal, setShowModal] = useState(false);
 
   return (
@@ -62,7 +82,7 @@ export default function Dashboard() {
         </div>
 
         <div ref={QuickActionsRef} className="relative z-0 shrink-0">
-          <QuickActions />
+          <QuickActions categories={categoryCards} />
         </div>
 
         <RecentTransactions

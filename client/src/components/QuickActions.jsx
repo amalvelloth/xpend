@@ -9,10 +9,12 @@ const DEFAULT_CATEGORIES = [
 ];
 
 export default function QuickActions({
-  categories = DEFAULT_CATEGORIES,
+  categories = [],
   onSelectCategory,
   onSeeAll,
 }) {
+  if (categories.length === 0) return null;
+
   const scrollRef = useRef(null);
   const items = [...categories, ...categories, ...categories];
   const [activeIndex, setActiveIndex] = useState(categories.length);

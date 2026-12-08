@@ -20,13 +20,15 @@ export default function Dashboard() {
   const QuickActionsRef = useRef(null)
   const [quickActionsHeight, setQuickActionsHeight] = useState(120);
 
+
+
+  const [transactions, setTransactions] = useState([]);
+
   useEffect(() => {
     if (QuickActionsRef.current) {
       setQuickActionsHeight(QuickActionsRef.current.offsetHeight);
     }
-  }, []);
-
-  const [transactions, setTransactions] = useState([]);
+  }, [transactions.length]);
 
   useEffect(() => {
     const fetchTransactions = async () => {
@@ -69,9 +71,11 @@ export default function Dashboard() {
       .reduce((sum, t) => sum + t.amount, 0);
 
     return { ...cat, amount: total };
-  })
+  }).filter((cat) => cat.amount > 0);
 
   const [showModal, setShowModal] = useState(false);
+
+  
 
   return (
     <div className="h-dvh overflow-hidden bg-white text-[#111114]">

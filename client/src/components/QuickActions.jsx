@@ -13,13 +13,16 @@ export default function QuickActions({
   onSelectCategory,
   onSeeAll,
 }) {
-  if (categories.length === 0) return null;
-
   const scrollRef = useRef(null);
-  const items = [...categories, ...categories, ...categories];
-  const [activeIndex, setActiveIndex] = useState(categories.length);
+  const isCarousel = categories.length > 1;
+  const items = isCarousel ? [...categories, ...categories, ...categories] : categories;
+  const [activeIndex, setActiveIndex] = useState(isCarousel ? categories.length : 0);
 
   useEffect(() => {
+    if (!isCarousel) {
+      setActiveIndex(0);
+      return;
+    }
     const container = scrollRef.current;
     if (!container) return;
     const middleCard = container.children[categories.length];
@@ -27,17 +30,21 @@ export default function QuickActions({
     container.scrollLeft =
       middleCard.offsetLeft - container.offsetWidth / 2 + middleCard.offsetWidth / 2;
     setActiveIndex(categories.length);
-  }, [categories.length]);
+  }, [categories.length, isCarousel]);
+
+  if (categories.length === 0) return null;
 
   const handleScroll = () => {
     const container = scrollRef.current;
     if (!container) return;
 
-    const singleSetWidth = container.scrollWidth / 3;
-    if (container.scrollLeft < singleSetWidth * 0.5) {
-      container.scrollLeft += singleSetWidth;
-    } else if (container.scrollLeft > singleSetWidth * 1.5) {
-      container.scrollLeft -= singleSetWidth;
+    if (isCarousel) {
+      const singleSetWidth = container.scrollWidth / 3;
+      if (container.scrollLeft < singleSetWidth * 0.5) {
+        container.scrollLeft += singleSetWidth;
+      } else if (container.scrollLeft > singleSetWidth * 1.5) {
+        container.scrollLeft -= singleSetWidth;
+      }
     }
 
     const containerCenter = container.scrollLeft + container.offsetWidth / 2;

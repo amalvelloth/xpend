@@ -49,17 +49,26 @@ export default function AddTransactionModal({ isOpen, initialType = 'expense', o
                 </div>
 
                 {/* Type Toggle */}
-                <div className="bg-[#f3f4f6] p-1 rounded-full grid grid-cols-2 h-11">
+                <div className="relative bg-[#f3f4f6] p-1 rounded-full grid grid-cols-2 h-11">
+                    {/* Slide white pill */}
+                    <div className={`absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] bg-white rounded-full shadow-sm transition-transform duration-300 ease-in-out ${
+                        type === 'income' ? 'translate-x-full' : 'translate-x-0'
+                    }`}
+                    />
                     {['expense', 'income'].map((t) => (
                         <button
-                            key={t}
-                            type="button"
-                            onClick={() => setType(t)}
-                            className={`rounded-full text-sm capitalize transition cursor-pointer ${type === t
-                                    ? 'bg-white text-[#111114] shadow-sm font-semibold'
-                                    : 'text-[#6b7280] font-medium'
-                                }`}
-                        >{t}</button>
+                        key={t}
+                        type="button"
+                        onClick={() => setType(t)}
+                        className={`relative z-10 rounded-full text-sm capitalize transition-colors cursor-pointer ${
+                            type === t
+                            ?  'text-[#111114] font-semibold'
+                            : 'text-[#6b7280] font-medium'
+                        }`}
+                        >
+                            {t}
+
+                        </button>
                     ))}
                 </div>
 

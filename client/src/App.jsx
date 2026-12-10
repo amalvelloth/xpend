@@ -3,6 +3,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import Dashboard from "./pages/Dashboard";
 import Login from "./pages/Login";
 import SpendAnalysis from "./pages/SpendAnalysis";
+import WalletDetails from "./pages/WalletDetails";
 
 const ProtectedRoute = ({ children }) => {
   const { user, loading } = useAuth();
@@ -32,6 +33,14 @@ function App() {
             </ProtectedRoute>
           }
           ></Route>
+          <Route
+            path="/wallet/:category"
+            element={
+              <ProtectedRoute>
+                <WalletDetails />
+              </ProtectedRoute>
+            }
+          />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

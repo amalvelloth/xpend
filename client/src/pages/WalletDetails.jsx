@@ -1,0 +1,232 @@
+import { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
+import {
+  ResponsiveContainer,
+  AreaChart,
+  Area,
+  XAxis,
+  CartesianGrid,
+  Tooltip,
+} from 'recharts';
+import api from '../api/axios';
+import RecentTransactions from '../components/RecentTransactions';
+import BottomNav from '../components/BottomNav';
+import AddTransactionModal from '../components/AddTransactionModal';
+
+const CATEGORY_COLORS = {
+  groceries: '#9768fe',
+  transport: '#219ffb',
+  entertainment: '#01b84f',
+  'rent & utilities': '#ff7303',
+};
+
+function ChartTooltip({ active, payload, accentColor }) {
+  if (!active || !payload || !payload.length) return null;
+  const point = payload[0].payload;
+
+  return (
+    <div className="bg-[#111114] text-white rounded-xl px-3 py-2 shadow-lg flex items-center gap-2.5">
+      <div
+        className="w-0.5 h-7 rounded-full shrink-0"
+        style={{ backgroundColor: accentColor }}
+      />
+      <div>
+        <p className="text-xs font-semibold leading-tight">
+          ₹{point.amount.toFixed(2)}
+        </p>
+        <p className="text-[11px] text-gray-300 leading-tight mt-0.5">
+          {point.fullDate}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export default function WalletDetails() {
+  const { category } = useParams();
+  const navigate = useNavigate();
+  const categoryName = decodeURIComponent(category || 'Groceries');
+  const accentColor =
+    CATEGORY_COLORS[categoryName.toLowerCase()] || '#9768fe';
+
+  const [transactions, setTransactions] = useState([]);
+  const [showModal, setShowModal] = useState(false);
+
+  useEffect(() => {
+    const fetchTransactions = async () => {
+      try {
+        const { data } = await api.get('/transactions');
+        setTransactions(data);
+      } catch (err) {
+        console.error('Failed to fetch transactions:', err);
+      }
+    };
+    fetchTransactions();
+  }, []);
+
+  const categoryExpenses = transactions.filter(
+    (t) =>
+      t.type === 'expense' &&
+      t.category?.toLowerCase() === categoryName.toLowerCase()
+  );
+
+  const totalSpent = categoryExpenses.reduce((sum, t) => sum + t.amount, 0);
+
+  // Group expenses by date (chronological) for Recharts
+  const groupedByDate = categoryExpenses.reduce((acc, t) => {
+    const d = new Date(t.date || t.createdAt);
+    const key = d.toISOString().split('T')[0];
+    if (!acc[key]) {
+      acc[key] = {
+        key,
+        shortDate: d.toLocaleDateString('en-GB', {
+          day: 'numeric',
+          month: 'short',
+        }),
+        fullDate: d.toLocaleDateString('en-GB', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+        }),
+        amount: 0,
+      };
+    }
+    acc[key].amount += t.amount;
+    return acc;
+  }, {});
+
+  const chartData = Object.values(groupedByDate).sort((a, b) =>
+    a.key.localeCompare(b.key)
+  );
+
+  const formattedTransactions = categoryExpenses.map((t) => ({
+    ...t,
+    date: new Date(t.date || t.createdAt).toLocaleDateString('en-GB', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    }),
+  }));
+
+  return (
+    <div className="h-dvh overflow-hidden flex flex-col bg-white text-[#111114]">
+      <div className="w-full max-w-md mx-auto px-6 pt-6 space-y-5 shrink-0">
+        {/* Header */}
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => navigate(-1)}
+            aria-label="Back"
+            className="w-9 h-9 rounded-full bg-[#f3f4f6] flex items-center justify-center text-[#111114] cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4" />
+          </button>
+          <h1 className="text-base font-semibold text-[#111114]">
+            Wallet details
+          </h1>
+        </div>
+
+        {/* Category Total */}
+        <div className="space-y-1">
+          <p className="text-[13px] text-[#6b7280]">{categoryName}</p>
+          <p className="text-[32px] font-bold tracking-tight text-[#111114]">
+            <span className="text-xl font-medium mr-0.5">₹</span>
+            {totalSpent.toLocaleString('en-IN', {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2,
+            })}
+          </p>
+        </div>
+
+        {/* Recharts Area Chart Card */}
+        <div
+          id="wallet-chart-card"
+          className="rounded-3xl bg-[#f9fafb] border border-gray-100 p-4 space-y-2"
+        >
+          <div>
+            <p className="text-xs text-[#6b7280]">Spent</p>
+            <p className="text-lg font-bold text-[#111114]">
+              ₹
+              {totalSpent.toLocaleString('en-IN', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              })}
+            </p>
+          </div>
+
+          {chartData.length === 0 ? (
+            <p className="text-xs text-[#6b7280] py-8 text-center">
+              No expenses recorded in {categoryName} yet.
+            </p>
+          ) : (
+            <div className="h-36 w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart
+                  data={chartData}
+                  margin={{ top: 10, right: 8, left: 8, bottom: 0 }}
+                >
+                  <defs>
+                    <linearGradient id="walletAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor={accentColor} stopOpacity={0.28} />
+                      <stop offset="100%" stopColor={accentColor} stopOpacity={0} />
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid
+                    vertical={false}
+                    stroke="#e5e7eb"
+                    strokeOpacity={0.7}
+                  />
+                  <XAxis
+                    dataKey="shortDate"
+                    axisLine={false}
+                    tickLine={false}
+                    tick={{ fill: '#6b7280', fontSize: 11 }}
+                    dy={6}
+                  />
+                  <Tooltip
+                    content={<ChartTooltip accentColor={accentColor} />}
+                    cursor={{
+                      stroke: accentColor,
+                      strokeWidth: 1.5,
+                      strokeDasharray: '4 4',
+                    }}
+                  />
+                  <Area
+                    type="monotone"
+                    dataKey="amount"
+                    stroke={accentColor}
+                    strokeWidth={2}
+                    fill="url(#walletAreaGrad)"
+                    activeDot={{
+                      r: 5,
+                      fill: accentColor,
+                      stroke: '#ffffff',
+                      strokeWidth: 2,
+                    }}
+                  />
+                </AreaChart>
+              </ResponsiveContainer>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Filtered RecentTransactions */}
+      <div className="w-full max-w-md mx-auto mt-4 flex-1 min-h-0 flex flex-col">
+        <RecentTransactions
+          transactions={formattedTransactions}
+          stopAtId="wallet-chart-card"
+        />
+      </div>
+
+      <BottomNav active="analytics" onAdd={() => setShowModal(true)} />
+      <AddTransactionModal
+        isOpen={showModal}
+        onClose={() => setShowModal(false)}
+        onAdded={(newTx) => setTransactions([newTx, ...transactions])}
+      />
+    </div>
+  );
+}
+

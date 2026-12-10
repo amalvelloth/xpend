@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import api from '../api/axios';
 import BottomNav from '../components/BottomNav';
 import AddTransactionModal from '../components/AddTransactionModal';
@@ -13,6 +14,7 @@ const CATEGORY_CARDS = [
 ];
 
 export default function SpendAnalysis() {
+  const navigate = useNavigate();
   const [transactions, setTransactions] = useState([]);
   const [showModal, setShowModal] = useState(false);
 
@@ -85,9 +87,11 @@ export default function SpendAnalysis() {
         {/* 2x2 Category Breakdown Grid */}
         <div id="category-grid" className="grid grid-cols-2 gap-3">
           {categoryTotals.map((cat) => (
-            <div
+            <button
+              type="button"
               key={cat.title}
-              className={`${cat.bg} rounded-2xl p-4 space-y-1.5`}
+              onClick={() => navigate(`/wallet/${encodeURIComponent(cat.title)}`)}
+              className={`${cat.bg} rounded-2xl p-4 space-y-1.5 text-left cursor-pointer transition hover:opacity-90`}
             >
               <p className={`text-xs font-medium ${cat.text}`}>{cat.title}</p>
               <p className="text-lg font-semibold text-[#111114]">
@@ -97,7 +101,7 @@ export default function SpendAnalysis() {
                   maximumFractionDigits: 2,
                 })}
               </p>
-            </div>
+            </button>
           ))}
         </div>
       </div>

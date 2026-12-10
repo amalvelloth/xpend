@@ -93,7 +93,7 @@ export default function RecentTransactions({
 
       {/* Scrollable transaction list (`overscroll-contain` keeps scroll inside the list) */}
       <div className="flex-1 overflow-y-auto overscroll-contain light-scrollbar space-y-3 pb-28">
-        {transactions.map((t) => {
+        {visibleTransactions.map((t) => {
           const { Icon, badge } = getCategoryStyle(t.category, t.type);
           const isIncome = t.type === 'income';
 

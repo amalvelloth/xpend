@@ -5,10 +5,10 @@ import AddTransactionModal from '../components/AddTransactionModal';
 import RecentTransactions from '../components/RecentTransactions';
 
 const CATEGORY_CARDS = [
-  { title: 'Groceries', text: 'text-[#9768fe]', bg: 'bg-purple-50' },
-  { title: 'Transport', text: 'text-[#219ffb]', bg: 'bg-blue-50' },
-  { title: 'Entertainment', text: 'text-[#01b84f]', bg: 'bg-emerald-50' },
-  { title: 'Rent & Utilities', text: 'text-[#ff7303]', bg: 'bg-orange-50' },
+  { title: 'Groceries', text: 'text-[#9768fe]', bg: 'bg-purple-50', barBg: 'bg-[#9768fe]' },
+  { title: 'Transport', text: 'text-[#219ffb]', bg: 'bg-blue-50', barBg: 'bg-[#219ffb]' },
+  { title: 'Entertainment', text: 'text-[#01b84f]', bg: 'bg-emerald-50', barBg: 'bg-[#01b84f]' },
+  { title: 'Rent & Utilities', text: 'text-[#ff7303]', bg: 'bg-orange-50', barBg: 'bg-[#ff7303]' },
 ];
 
 export default function SpendAnalysis() {
@@ -63,6 +63,20 @@ export default function SpendAnalysis() {
           </p>
         </div>
 
+        {totalSpending > 0 && (
+            <div className='flex w-full h-8 gap-1'>
+                {categoryTotals
+                .filter((cat) => cat.amount > 0)
+                .map((cat) => (
+                    <div
+                    key={cat.title}
+                    style={{ width: `${(cat.amount / totalSpending) * 100}%` }}
+                    className={`${cat.barBg} h-full rounded-lg transition-all duration-300`}
+                    />
+                ))}
+            </div>
+        )}
+
         {/* 2x2 Category Breakdown Grid */}
         <div className="grid grid-cols-2 gap-3">
           {categoryTotals.map((cat) => (
@@ -87,7 +101,7 @@ export default function SpendAnalysis() {
       <div className="w-full max-w-md mx-auto mt-4 flex-1 min-h-0 flex flex-col">
         <RecentTransactions
           transactions={formattedTransactions}
-          draggable={false}
+          draggable={true}
         />
       </div>
 

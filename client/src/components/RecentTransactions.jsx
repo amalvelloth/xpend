@@ -27,6 +27,7 @@ const getCategoryStyle = (category, type) => {
 export default function RecentTransactions({
   transactions = DEFAULT_TRANSACTIONS,
   maxDrag = 120,
+  stopAtId,
   draggable = true,
 }) {
 
@@ -41,16 +42,21 @@ export default function RecentTransactions({
     e.currentTarget.setPointerCapture(e.pointerId);
   };
 
+  const getMaxDrag = () =>
+    stopAtId ? (document.getElementById(stopAtId)?.offsetHeight ?? maxDrag) + 16 : maxDrag;
+
   const handlePointerMove = (e) => {
     if (!isDragging) return;
     const delta = e.clientY - dragRef.current.startY;
-    const next = Math.min(0, Math.max(-maxDrag, dragRef.current.startOffset + delta));
+    const limit = getMaxDrag();
+    const next = Math.min(0, Math.max(-limit, dragRef.current.startOffset + delta));
     setOffsetY(next);
   };
 
   const handlePointerUp = () => {
     setIsDragging(false);
-    setOffsetY(offsetY < -maxDrag / 2 ? -maxDrag : 0);
+    const limit = getMaxDrag();
+    setOffsetY(offsetY < -limit / 2 ? -limit : 0);
   };
 
   const visibleTransactions = transactions.filter(

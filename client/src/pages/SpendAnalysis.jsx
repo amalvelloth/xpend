@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import api from '../api/axios';
 import BottomNav from '../components/BottomNav';
 import AddTransactionModal from '../components/AddTransactionModal';
 import RecentTransactions from '../components/RecentTransactions';
+import TopHeader from '../components/TopHeader';
 
 const CATEGORY_CARDS = [
   { title: 'Groceries', text: 'text-[#9768fe]', bg: 'bg-purple-50', barBg: 'bg-[#9768fe]' },
@@ -14,6 +15,7 @@ const CATEGORY_CARDS = [
 export default function SpendAnalysis() {
   const [transactions, setTransactions] = useState([]);
   const [showModal, setShowModal] = useState(false);
+
 
   useEffect(() => {
     const fetchTransactions = async () => {
@@ -37,6 +39,8 @@ export default function SpendAnalysis() {
       .reduce((sum, t) => sum + t.amount, 0),
   }));
 
+  const cardsTotal = categoryTotals.reduce((sum, cat) => sum + cat.amount, 0);
+
   const formattedTransactions = transactions.map((t) => ({
     ...t,
     date: new Date(t.date || t.createdAt).toLocaleDateString('en-GB', {
@@ -48,7 +52,8 @@ export default function SpendAnalysis() {
 
   return (
     <div className="h-dvh overflow-hidden flex flex-col bg-white text-[#111114]">
-      <div className="w-full max-w-md mx-auto px-6 pt-6 space-y-6 shrink-0">
+      <div className="w-full max-w-md mx-auto px-6 space-y-6 shrink-0">
+        < TopHeader/>
         <h1 className="text-base font-semibold text-[#111114]">Spend analysis</h1>
 
         {/* Total Spending */}
@@ -63,14 +68,14 @@ export default function SpendAnalysis() {
           </p>
         </div>
 
-        {totalSpending > 0 && (
+        {cardsTotal > 0 && (
             <div className='flex w-full h-8 gap-1'>
                 {categoryTotals
                 .filter((cat) => cat.amount > 0)
                 .map((cat) => (
                     <div
                     key={cat.title}
-                    style={{ width: `${(cat.amount / totalSpending) * 100}%` }}
+                    style={{ width: `${(cat.amount / cardsTotal) * 100}%` }}
                     className={`${cat.barBg} h-full rounded-lg transition-all duration-300`}
                     />
                 ))}
@@ -78,7 +83,7 @@ export default function SpendAnalysis() {
         )}
 
         {/* 2x2 Category Breakdown Grid */}
-        <div className="grid grid-cols-2 gap-3">
+        <div id="category-grid" className="grid grid-cols-2 gap-3">
           {categoryTotals.map((cat) => (
             <div
               key={cat.title}
@@ -98,10 +103,10 @@ export default function SpendAnalysis() {
       </div>
 
       {/* Reused RecentTransactions component */}
-      <div className="w-full max-w-md mx-auto mt-4 flex-1 min-h-0 flex flex-col">
+      <div className="w-full max-w-md mt-4 mx-auto flex-1 min-h-0 flex flex-col">
         <RecentTransactions
           transactions={formattedTransactions}
-          draggable={true}
+          stopAtId="category-grid"
         />
       </div>
 

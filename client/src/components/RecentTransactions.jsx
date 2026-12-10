@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { ShoppingBag, Coffee, Train, Utensils, ArrowDownLeft } from 'lucide-react';
+import { Search, ShoppingBag, Coffee, Train, Utensils, ArrowDownLeft } from 'lucide-react';
 
 const DEFAULT_TRANSACTIONS = [
   { _id: '1', title: 'Supermart Groceries', date: '14 Sep, 2025', amount: 52.3, type: 'expense', category: 'Groceries' },
@@ -27,7 +27,10 @@ const getCategoryStyle = (category, type) => {
 export default function RecentTransactions({
   transactions = DEFAULT_TRANSACTIONS,
   maxDrag = 120,
+  draggable = true,
 }) {
+
+  const [search, setSearch] = useState('');
   const [offsetY, setOffsetY] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const dragRef = useRef({ startY: 0, startOffset: 0 });
@@ -50,22 +53,42 @@ export default function RecentTransactions({
     setOffsetY(offsetY < -maxDrag / 2 ? -maxDrag : 0);
   };
 
+  const visibleTransactions = transactions.filter(
+    (t) =>
+      t.title?.toLowerCase().includes(search.toLowerCase()) ||
+      t.category?.toLowerCase().includes(search.toLowerCase())
+  );
+
   return (
     <section
-      style={{ marginTop: `${offsetY}px` }}
-      className={`relative z-10 flex-1 min-h-0 flex flex-col bg-white rounded-t-3xl shadow-[0_-4px_20px_rgba(0,0,0,0.04)] pt-3 px-5 ${
-        isDragging ? '' : 'transition-[margin] duration-300 ease-out'
-      }`}
+      style={draggable ? { marginTop: `${offsetY}px` } : undefined}
+      className={`relative z-10 flex-1 min-h-0 flex flex-col bg-white rounded-t-3xl shadow-[0_-4px_20px_rgba(0,0,0,0.04)] pt-3 px-5 ${isDragging ? '' : 'transition-[margin] duration-300 ease-out'
+        }`}
     >
       {/* Drag Handle + Title */}
       <div
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
-        className="pt-1 pb-3 shrink-0 cursor-grab active:cursor-grabbing touch-none select-none"
+        className={`pt-1 pb-3 shrink-0 select-none ${draggable ? 'cursor-grab active:cursor-grabbing touch-none' : ''
+          }`}
       >
-        <div className="w-10 h-1 rounded-full bg-gray-200 mx-auto mb-3" />
+        {draggable && (
+          <div className="w-10 h-1 rounded-full bg-gray-200 mx-auto mb-3" />
+        )}
         <h2 className="text-base font-semibold text-[#111114]">Latest transaction</h2>
+      </div>
+
+      {/* Search Input */}
+      <div className="relative mb-3 shrink-0">
+        <Search className='w-4 h-4 text-[#6b7280] absolute left-4 top-1/2 -translate-y-1/2' />
+        <input
+        type="text"
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+        placeholder="Search for any transaction"
+        className="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-[#f3f4f6] text-sm text-[#111114] placeholder:text-[#6b7280] focus:outline-none focus:ring-2 focus:ring-[#9768fe]"
+        />
       </div>
 
       {/* Scrollable transaction list (`overscroll-contain` keeps scroll inside the list) */}
@@ -90,9 +113,8 @@ export default function RecentTransactions({
               </div>
 
               <span
-                className={`text-sm font-semibold ${
-                  isIncome ? 'text-[#01b84f]' : 'text-[#111114]'
-                }`}
+                className={`text-sm font-semibold ${isIncome ? 'text-[#01b84f]' : 'text-[#111114]'
+                  }`}
               >
                 {isIncome ? '+' : '-'}₹{t.amount.toFixed(2)}
               </span>

@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
 import {
   ResponsiveContainer,
   AreaChart,
@@ -13,6 +12,7 @@ import api from '../api/axios';
 import RecentTransactions from '../components/RecentTransactions';
 import BottomNav from '../components/BottomNav';
 import AddTransactionModal from '../components/AddTransactionModal';
+import { ArrowLeft, ShoppingCart, Car, Film, Home } from 'lucide-react';
 
 const CATEGORY_COLORS = {
   groceries: '#9768fe',
@@ -20,6 +20,13 @@ const CATEGORY_COLORS = {
   entertainment: '#01b84f',
   'rent & utilities': '#ff7303',
 };
+
+const CATEGORY_META = {
+  groceries: { color: '#9768fe', bg: 'bg-[#9768fe]', lip: 'bg-[#7a46eb]', icon: ShoppingCart },
+  transport: { color: '#219ffb', bg: 'bg-[#219ffb]', lip: 'bg-[#1084df]', icon: Car },
+  entertainment: { color: '#01b84f', bg: 'bg-[#01b84f]', lip: 'bg-[#00943e]', icon: Film },
+  'rent & utilities': { color: '#ff7303', bg: 'bg-[#ff7303]', lip: 'bg-[#d95f00]', icon: Home },
+}
 
 function ChartTooltip({ active, payload, accentColor }) {
   if (!active || !payload || !payload.length) return null;
@@ -47,8 +54,9 @@ export default function WalletDetails() {
   const { category } = useParams();
   const navigate = useNavigate();
   const categoryName = decodeURIComponent(category || 'Groceries');
-  const accentColor =
-    CATEGORY_COLORS[categoryName.toLowerCase()] || '#9768fe';
+  const meta = CATEGORY_META[categoryName.toLowerCase()] || CATEGORY_META.groceries;
+  const accentColor = meta.color;
+  const CategoryIcon = meta.icon;
 
   const [transactions, setTransactions] = useState([]);
   const [showModal, setShowModal] = useState(false);
@@ -116,7 +124,7 @@ export default function WalletDetails() {
         <div className="flex items-center gap-3">
           <button
             type="button"
-            onClick={() => navigate(-1)} 
+            onClick={() => navigate(-1)}
             aria-label="Back"
             className="w-9 h-9 rounded-full bg-[#f3f4f6] flex items-center justify-center text-[#111114] cursor-pointer"
           >
@@ -127,7 +135,18 @@ export default function WalletDetails() {
           </h1>
         </div>
 
-        {/* Category Total */}
+        <div className="flex items-center gap-3 5">
+          {/* mini wallet card */}
+          <div className="relative w-14 h-12 shrink-0">
+            <div className={`absolute top-0 inset-x-1.5 h-8 rounded-xl ${meta.lip}`} />
+            <div className={`relative mt-1 h-11 rounded-xl ${meta.bg} p-1.5 flex items-end`}>
+              <div className='w-5 h-5 rounded-full bg-white/20 flex items-center justify-center'>
+                <CategoryIcon className="w-3 h-3 text-white" />
+              </div>
+            </div>
+          </div>
+
+          {/* Category Total */}
         <div className="space-y-1">
           <p className="text-[13px] text-[#6b7280]">{categoryName}</p>
           <p className="text-[32px] font-bold tracking-tight text-[#111114]">
@@ -138,6 +157,9 @@ export default function WalletDetails() {
             })}
           </p>
         </div>
+        </div>
+
+        
 
         {/* Recharts Area Chart Card */}
         <div

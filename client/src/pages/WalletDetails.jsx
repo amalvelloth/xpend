@@ -111,12 +111,12 @@ export default function WalletDetails() {
 
   return (
     <div className="h-dvh overflow-hidden flex flex-col bg-white text-[#111114]">
-      <div className="w-full max-w-md mx-auto px-6 pt-6 space-y-5 shrink-0">
+      <div className="w-full max-w-md mx-auto px-6 pt-3 space-y-5 shrink-0">
         {/* Header */}
         <div className="flex items-center gap-3">
           <button
             type="button"
-            onClick={() => navigate(-1)}
+            onClick={() => navigate(-1)} 
             aria-label="Back"
             className="w-9 h-9 rounded-full bg-[#f3f4f6] flex items-center justify-center text-[#111114] cursor-pointer"
           >

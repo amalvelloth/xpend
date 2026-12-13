@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { ShoppingCart, Car, Film, Home } from 'lucide-react';
 import api from '../api/axios';
 import BottomNav from '../components/BottomNav';
 import AddTransactionModal from '../components/AddTransactionModal';
@@ -7,10 +8,10 @@ import RecentTransactions from '../components/RecentTransactions';
 import TopHeader from '../components/TopHeader';
 
 const CATEGORY_CARDS = [
-  { title: 'Groceries', text: 'text-[#9768fe]', bg: 'bg-purple-50', barBg: 'bg-[#9768fe]' },
-  { title: 'Transport', text: 'text-[#219ffb]', bg: 'bg-blue-50', barBg: 'bg-[#219ffb]' },
-  { title: 'Entertainment', text: 'text-[#01b84f]', bg: 'bg-emerald-50', barBg: 'bg-[#01b84f]' },
-  { title: 'Rent & Utilities', text: 'text-[#ff7303]', bg: 'bg-orange-50', barBg: 'bg-[#ff7303]' },
+  { title: 'Groceries', text: 'text-[#9768fe]', bg: 'bg-none', border: 'border-[#e5e7eb]', barBg: 'bg-[#9768fe]', icon: ShoppingCart },
+  { title: 'Transport', text: 'text-[#219ffb]', bg: 'bg-none', border: 'border-[#e5e7eb]', barBg: 'bg-[#219ffb]', icon: Car },
+  { title: 'Entertainment', text: 'text-[#01b84f]', bg: 'bg-none', border: 'border-[#e5e7eb]', barBg: 'bg-[#01b84f]', icon: Film },
+  { title: 'Rent & Utilities', text: 'text-[#ff7303]', bg: 'bg-none', border: 'border-[#e5e7eb]', barBg: 'bg-[#ff7303]', icon: Home },
 ];
 
 export default function SpendAnalysis() {
@@ -78,7 +79,7 @@ export default function SpendAnalysis() {
                     <div
                     key={cat.title}
                     style={{ width: `${(cat.amount / cardsTotal) * 100}%` }}
-                    className={`${cat.barBg} h-full rounded-lg transition-all duration-300`}
+                    className={`${cat.barBg} h-full rounded-sm transition-all duration-300`}
                     />
                 ))}
             </div>
@@ -86,23 +87,29 @@ export default function SpendAnalysis() {
 
         {/* 2x2 Category Breakdown Grid */}
         <div id="category-grid" className="grid grid-cols-2 gap-3">
-          {categoryTotals.map((cat) => (
-            <button
-              type="button"
-              key={cat.title}
-              onClick={() => navigate(`/wallet/${encodeURIComponent(cat.title)}`)}
-              className={`${cat.bg} rounded-2xl p-4 space-y-1.5 text-left cursor-pointer transition hover:opacity-90`}
-            >
-              <p className={`text-xs font-medium ${cat.text}`}>{cat.title}</p>
-              <p className="text-lg font-semibold text-[#111114]">
-                ₹
-                {cat.amount.toLocaleString('en-IN', {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2,
-                })}
-              </p>
-            </button>
-          ))}
+          {categoryTotals.map((cat) => {
+            const Icon = cat.icon;
+            return (
+              <button
+                type="button"
+                key={cat.title}
+                onClick={() => navigate(`/wallet/${encodeURIComponent(cat.title)}`)}
+                className={`${cat.bg} ring-1 ring-inset ring-[#e5e7eb] rounded-2xl p-4 space-y-1.5 text-left cursor-pointer transition hover:opacity-90`}
+              >
+                <div className={`flex items-center gap-1.5 text-xs font-medium ${cat.text}`}>
+                  <Icon className="w-3.5 h-3.5" />
+                  <span>{cat.title}</span>
+                </div>
+                <p className="text-lg font-semibold text-[#111114]">
+                  ₹
+                  {cat.amount.toLocaleString('en-IN', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2,
+                  })}
+                </p>
+              </button>
+            );
+          })}
         </div>
       </div>
 

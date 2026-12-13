@@ -7,6 +7,8 @@ import QuickActions from '../components/QuickActions';
 import RecentTransactions from '../components/RecentTransactions';
 import BottomNav from '../components/BottomNav';
 import AddTransactionModal from '../components/AddTransactionModal';
+import { useNavigate } from 'react-router-dom';
+
 
 const CATEGORY_CONFIG = [
   { title: 'Groceries', bg: 'bg-[#9768fe]', lip: 'bg-[#7a46eb]', icon: ShoppingCart },
@@ -16,6 +18,7 @@ const CATEGORY_CONFIG = [
 ];
 
 export default function Dashboard() {
+  const navigate = useNavigate();
 
   const QuickActionsRef = useRef(null)
   const [quickActionsHeight, setQuickActionsHeight] = useState(120);
@@ -75,7 +78,7 @@ export default function Dashboard() {
 
   const [showModal, setShowModal] = useState(false);
 
-  
+
 
   return (
     <div className="h-dvh overflow-hidden bg-white text-[#111114]">
@@ -87,7 +90,12 @@ export default function Dashboard() {
           </div>
 
           <div ref={QuickActionsRef} className="relative z-0 shrink-0">
-            <QuickActions categories={categoryCards} />
+            <QuickActions
+              categories={categoryCards}
+              onSelectCategory={(cat) =>
+                navigate(`/wallet/${encodeURIComponent(cat)}`)
+              }
+            />
           </div>
         </div>
 

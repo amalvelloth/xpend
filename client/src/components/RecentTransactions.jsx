@@ -98,7 +98,9 @@ export default function RecentTransactions({
       </div>
 
       {/* Scrollable transaction list (`overscroll-contain` keeps scroll inside the list) */}
-      <div className="flex-1 overflow-y-auto overscroll-contain light-scrollbar space-y-3 pb-28">
+      <div className="relative flex-1 min-h-0 flex flex-col">
+        <div className="pointer-events-none absolute top-0 inset-x-0 h-5 bg-gradient-to-b from-white to-transparent z-10" />
+        <div className="flex-1 overflow-y-auto overscroll-contain light-scrollbar space-y-3 pt-2 pb-28">
         {visibleTransactions.map((t) => {
           const { Icon, badge } = getCategoryStyle(t.category, t.type);
           const isIncome = t.type === 'income';
@@ -127,6 +129,7 @@ export default function RecentTransactions({
             </div>
           );
         })}
+        </div>
       </div>
     </section>
   );

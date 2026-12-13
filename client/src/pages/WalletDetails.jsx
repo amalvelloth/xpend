@@ -160,7 +160,7 @@ export default function WalletDetails() {
               No expenses recorded in {categoryName} yet.
             </p>
           ) : (
-            <div className="h-36 w-full">
+            <div className="h-36 w-full [&_.recharts-wrapper]:outline-none [&_svg]:outline-none">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart
                   data={chartData}

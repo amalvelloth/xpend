@@ -62,7 +62,9 @@ function SwipeableRow({ onDelete, children }) {
           <Trash2 className="w-5 h-5" />
         </button>
       )}
-
+      {swipeX < 0 && (
+        <div className='pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-white to-transparent z-10'></div>
+      )}
       {/* Front card (`touch-pan-y` keeps vertical list scrolling working) */}
       <div
         onPointerDown={handlePointerDown}

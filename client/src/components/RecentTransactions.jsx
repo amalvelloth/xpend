@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Search, ShoppingBag, Coffee, Train, Utensils, ArrowDownLeft, Trash2 } from 'lucide-react';
+import { Search, ShoppingBag, Coffee, Train, Utensils, ArrowDownLeft, Trash2, Home, Film, Tag } from 'lucide-react';
 
 const DEFAULT_TRANSACTIONS = [
   { _id: '1', title: 'Supermart Groceries', date: '14 Sep, 2025', amount: 52.3, type: 'expense', category: 'Groceries' },
@@ -19,8 +19,12 @@ const getCategoryStyle = (category, type) => {
       return { Icon: Train, badge: 'bg-blue-100 text-[#219ffb]' };
     case 'food':
       return { Icon: Utensils, badge: 'bg-rose-100 text-[#f43f5e]' };
+    case 'rent & utilities':
+      return { Icon: Home, badge: 'bg-orange-100 text-[#ff7303]' };
+    case 'entertainment':
+      return { Icon: Film, badge: 'bg-emerald-100 text-[#01b84f]' };
     default:
-      return { Icon: Coffee, badge: 'bg-emerald-100 text-[#01b84f]' };
+      return { Icon: Tag, badge: 'bg-slate-100 text-[#64748b]' };
   }
 };
 

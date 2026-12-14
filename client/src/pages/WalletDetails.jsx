@@ -30,6 +30,8 @@ const CATEGORY_META = {
   other: { color: '#64748b', bg: 'bg-[#64748b]', lip: 'bg-[#475569]', icon: Tag },
 }
 
+
+
 function ChartTooltip({ active, payload, accentColor }) {
   if (!active || !payload || !payload.length) return null;
   const point = payload[0].payload;
@@ -90,7 +92,12 @@ export default function WalletDetails() {
       t.category?.toLowerCase() === categoryName.toLowerCase()
   );
 
+  const monthYearLabel = new Date(
+    categoryExpenses[0]?.date || categoryExpenses[0]?.createdAt || Date.now()
+  ).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }).replace(' ', ', ');
+
   const totalSpent = categoryExpenses.reduce((sum, t) => sum + t.amount, 0);
+
 
   // Group expenses by date (chronological) for Recharts
   const groupedByDate = categoryExpenses.reduce((acc, t) => {
@@ -177,15 +184,20 @@ export default function WalletDetails() {
           id="wallet-chart-card"
           className="rounded-3xl bg-[#f9fafb] border border-gray-100 p-4 space-y-2"
         >
-          <div>
-            <p className="text-xs text-[#6b7280]">Spent</p>
-            <p className="text-lg font-bold text-[#111114]">
-              ₹
-              {totalSpent.toLocaleString('en-IN', {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2,
-              })}
+          <div className='flex flex-col items-start gap-2'>
+            <p className='text-sm font-semibold text-[#111114] mb-1'>
+              {monthYearLabel}
             </p>
+            <div className='flex items-center justify-center gap-2'>
+              <p className="text-lg w-fit font-bold text-[#111114]">
+                ₹
+                {totalSpent.toLocaleString('en-IN', {
+                  minimumFractionDigits: 2,
+                  maximumFractionDigits: 2,
+                })}
+              </p>
+              <p className="text-xs w-fit text-[#6b7280]">Spent</p>
+            </div>
           </div>
 
           {chartData.length === 0 ? (

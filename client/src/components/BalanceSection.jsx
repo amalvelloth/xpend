@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Eye, EyeOff, ArrowUp, ArrowDown, Send, Camera } from 'lucide-react';
+import { Eye, EyeOff, ArrowUp, ArrowDown, ArrowUpNarrowWide, Camera } from 'lucide-react';
 
 export default function BalanceSection({ balance = 0, onAction }) {
     const [hidden, setHidden] = useState(false);
@@ -7,7 +7,7 @@ export default function BalanceSection({ balance = 0, onAction }) {
     const actions = [
         { label: 'Expense', icon: ArrowUp },
         { label: 'Income', icon: ArrowDown },
-        { label: 'Analytics', icon: Send },
+        { label: 'Analytics', icon: ArrowUpNarrowWide },
         { label: 'Scan', icon: Camera },
     ];
 

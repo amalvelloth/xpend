@@ -73,6 +73,15 @@ export default function WalletDetails() {
     fetchTransactions();
   }, []);
 
+  const handleDelete = async (id) => {
+    try {
+      await api.delete(`/transactions/${id}`);
+      setTransactions((prev) => prev.filter((t) => t._id !== id));
+    } catch (err) {
+      console.error('Failed to delete transaction:', err);
+    }
+  };
+
   const categoryExpenses = transactions.filter(
     (t) =>
       t.type === 'expense' &&
@@ -147,19 +156,19 @@ export default function WalletDetails() {
           </div>
 
           {/* Category Total */}
-        <div className="space-y-1">
-          <p className="text-[13px] text-[#6b7280]">{categoryName}</p>
-          <p className="text-[32px] font-bold tracking-tight text-[#111114]">
-            <span className="text-xl font-medium mr-0.5">₹</span>
-            {totalSpent.toLocaleString('en-IN', {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })}
-          </p>
-        </div>
+          <div className="space-y-1">
+            <p className="text-[13px] text-[#6b7280]">{categoryName}</p>
+            <p className="text-[32px] font-bold tracking-tight text-[#111114]">
+              <span className="text-xl font-medium mr-0.5">₹</span>
+              {totalSpent.toLocaleString('en-IN', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              })}
+            </p>
+          </div>
         </div>
 
-        
+
 
         {/* Recharts Area Chart Card */}
         <div
@@ -239,6 +248,7 @@ export default function WalletDetails() {
         <RecentTransactions
           transactions={formattedTransactions}
           stopAtId="wallet-chart-card"
+          onDelete={handleDelete}
         />
       </div>
 

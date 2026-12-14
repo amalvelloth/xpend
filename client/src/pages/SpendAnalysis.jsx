@@ -32,6 +32,15 @@ export default function SpendAnalysis() {
     fetchTransactions();
   }, []);
 
+  const handleDelete = async (id) => {
+    try {
+      await api.delete(`/transactions/${id}`);
+      setTransactions((prev) => prev.filter((t) => t._id !== id));
+    } catch (err) {
+      console.error('Failed to delete transaction:', err);
+    }
+  };
+
   const expenses = transactions.filter((t) => t.type === 'expense');
   const totalSpending = expenses.reduce((sum, t) => sum + t.amount, 0);
 
@@ -118,6 +127,7 @@ export default function SpendAnalysis() {
         <RecentTransactions
           transactions={formattedTransactions}
           stopAtId="category-grid"
+          onDelete={handleDelete}
         />
       </div>
 

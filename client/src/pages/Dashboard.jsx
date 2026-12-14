@@ -18,6 +18,9 @@ const CATEGORY_CONFIG = [
 ];
 
 export default function Dashboard() {
+
+
+
   const navigate = useNavigate();
 
   const QuickActionsRef = useRef(null)
@@ -44,6 +47,15 @@ export default function Dashboard() {
     };
     fetchTransactions();
   }, []);
+
+  const handleDelete = async (id) => {
+    try {
+      await api.delete(`/transactions/${id}`);
+      setTransactions((prev) => prev.filter((t) => t._id !== id));
+    } catch (err) {
+      console.error('Failed to delete transaction:', err);
+    }
+  };
 
   const totalIncome = transactions
     .filter((t) => t.type === 'income')
@@ -102,6 +114,7 @@ export default function Dashboard() {
         <RecentTransactions
           transactions={formattedTransactions}
           maxDrag={quickActionsHeight}
+          onDelete={handleDelete}
         />
       </div>
 

@@ -205,11 +205,11 @@ export default function WalletDetails() {
               No expenses recorded in {categoryName} yet.
             </p>
           ) : (
-            <div className="h-36 w-full [&_.recharts-wrapper]:outline-none [&_svg]:outline-none">
+            <div className="h-36 w-full [&_.recharts-wrapper]:outline-none [&_svg]:outline-none [&_svg]:overflow-visible">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart
                   data={chartData}
-                  margin={{ top: 10, right: 8, left: 8, bottom: 0 }}
+                  margin={{ top: 10, right: 0, left: 0, bottom: 0 }}
                 >
                   <defs>
                     <linearGradient id="walletAreaGrad" x1="0" y1="0" x2="0" y2="1">
@@ -226,8 +226,36 @@ export default function WalletDetails() {
                     dataKey="shortDate"
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: '#6b7280', fontSize: 11 }}
                     dy={6}
+                    interval={0}
+                    tick={({ x, y, payload, index, visibleTicksCount }) => {
+                      const textAnchor =
+                        index === 0
+                          ? 'start'
+                          : index === visibleTicksCount - 1
+                            ? 'end'
+                            : 'middle';
+                      return (
+                        <text
+                          x={x}
+                          y={y + 12}
+                          textAnchor={textAnchor}
+                          fill="#6b7280"
+                          fontSize={11}
+                        >
+                          {payload.value}
+                        </text>
+                      );
+                    }}
+                    ticks={
+                      chartData.length > 2
+                        ? [
+                          chartData[0].shortDate,
+                          chartData[Math.floor(chartData.length / 2)].shortDate,
+                          chartData[chartData.length - 1].shortDate,
+                        ]
+                        : undefined
+                    }
                   />
                   <Tooltip
                     content={<ChartTooltip accentColor={accentColor} />}

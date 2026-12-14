@@ -224,7 +224,7 @@ export default function WalletDetails() {
                     }}
                   />
                   <Area
-                    type="monotone"
+                    type="linear"
                     dataKey="amount"
                     stroke={accentColor}
                     strokeWidth={2}

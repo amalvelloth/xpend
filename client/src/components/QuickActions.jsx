@@ -1,12 +1,7 @@
 import { useRef, useState, useEffect } from 'react';
 import { ShoppingCart, Car, Film, Home } from 'lucide-react';
 
-const DEFAULT_CATEGORIES = [
-  { title: 'Groceries', amount: 1245.3, bg: 'bg-[#9768fe]', lip: 'bg-[#7a46eb]', icon: ShoppingCart },
-  { title: 'Transport', amount: 540.0, bg: 'bg-[#219ffb]', lip: 'bg-[#1084df]', icon: Car },
-  { title: 'Entertainment', amount: 600.0, bg: 'bg-[#01b84f]', lip: 'bg-[#00943e]', icon: Film },
-  { title: 'Rent & Utilities', amount: 1080.5, bg: 'bg-[#ff7303]', lip: 'bg-[#d95f00]', icon: Home },
-];
+
 
 export default function QuickActions({
   categories = [],

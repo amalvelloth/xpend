@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ShoppingCart, Car, Film, Home } from 'lucide-react';
+import { ShoppingCart, Car, Film, Home, Utensils, Tag } from 'lucide-react';
 import api from '../api/axios';
 import TopHeader from '../components/TopHeader';
 import BalanceSection from '../components/BalanceSection';
@@ -15,6 +15,8 @@ const CATEGORY_CONFIG = [
   { title: 'Transport', bg: 'bg-[#219ffb]', lip: 'bg-[#1084df]', icon: Car },
   { title: 'Entertainment', bg: 'bg-[#01b84f]', lip: 'bg-[#00943e]', icon: Film },
   { title: 'Rent & Utilities', bg: 'bg-[#ff7303]', lip: 'bg-[#d95f00]', icon: Home },
+  { title: 'Food', bg: 'bg-[#f43f5e]', lip: 'bg-[#e11d48]', icon: Utensils },
+  { title: 'Other', bg: 'bg-[#64748b]', lip: 'bg-[#475569]', icon: Tag },
 ];
 
 export default function Dashboard() {

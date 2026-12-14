@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ShoppingCart, Car, Film, Home } from 'lucide-react';
+import { ShoppingCart, Car, Film, Home, Utensils, Tag } from 'lucide-react';
 import api from '../api/axios';
 import BottomNav from '../components/BottomNav';
 import AddTransactionModal from '../components/AddTransactionModal';
@@ -12,6 +12,8 @@ const CATEGORY_CARDS = [
   { title: 'Transport', text: 'text-[#219ffb]', bg: 'bg-none', border: 'border-[#e5e7eb]', barBg: 'bg-[#219ffb]', icon: Car },
   { title: 'Entertainment', text: 'text-[#01b84f]', bg: 'bg-none', border: 'border-[#e5e7eb]', barBg: 'bg-[#01b84f]', icon: Film },
   { title: 'Rent & Utilities', text: 'text-[#ff7303]', bg: 'bg-none', border: 'border-[#e5e7eb]', barBg: 'bg-[#ff7303]', icon: Home },
+  { title: 'Food', text: 'text-[#f43f5e]', bg: 'bg-none', border: 'border-[#e5e7eb]', barBg: 'bg-[#f43f5e]', icon: Utensils },
+  { title: 'Other', text: 'text-[#64748b]', bg: 'bg-none', border: 'border-[#e5e7eb]', barBg: 'bg-[#64748b]', icon: Tag },
 ];
 
 export default function SpendAnalysis() {

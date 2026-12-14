@@ -18,7 +18,7 @@ const getCategoryStyle = (category, type) => {
     case 'transport':
       return { Icon: Train, badge: 'bg-blue-100 text-[#219ffb]' };
     case 'food':
-      return { Icon: Utensils, badge: 'bg-orange-100 text-[#ff7303]' };
+      return { Icon: Utensils, badge: 'bg-rose-100 text-[#f43f5e]' };
     default:
       return { Icon: Coffee, badge: 'bg-emerald-100 text-[#01b84f]' };
   }
@@ -40,14 +40,14 @@ function SwipeableRow({ onDelete, children }) {
     if (!swiping) return;
     const delta = e.clientX - swipeRef.current.startX;
     // Clamp between -80 (open) and 0 (closed)
-    setSwipeX(Math.min(0, Math.max(-80, swipeRef.current.startOffset + delta)));
+    setSwipeX(Math.min(0, Math.max(-50, swipeRef.current.startOffset + delta)));
   };
 
   const handlePointerUp = () => {
     if (!swiping) return;
     setSwiping(false);
     // Snap open if swiped past halfway (-40), else snap closed
-    setSwipeX(swipeX < -40 ? -80 : 0);
+    setSwipeX(swipeX < -40 ? -50 : 0);
   };
 
   return (
@@ -58,7 +58,7 @@ function SwipeableRow({ onDelete, children }) {
           type='button'
           onClick={onDelete}
           aria-label="Delete transaction"
-          className='absolute inset-y-0 right-0 w-20 bg-red-500 text-white flex items-center justify-center cursor-pointer'>
+          className='absolute inset-y-0 right-0 w-16 pl-3 bg-red-500 text-white flex items-center justify-center cursor-pointer'>
           <Trash2 className="w-5 h-5" />
         </button>
       )}

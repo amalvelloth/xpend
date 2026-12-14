@@ -12,7 +12,7 @@ import api from '../api/axios';
 import RecentTransactions from '../components/RecentTransactions';
 import BottomNav from '../components/BottomNav';
 import AddTransactionModal from '../components/AddTransactionModal';
-import { ArrowLeft, ShoppingCart, Car, Film, Home } from 'lucide-react';
+import { ArrowLeft, ShoppingCart, Car, Film, Home, Utensils, Tag } from 'lucide-react';
 
 const CATEGORY_COLORS = {
   groceries: '#9768fe',
@@ -26,6 +26,8 @@ const CATEGORY_META = {
   transport: { color: '#219ffb', bg: 'bg-[#219ffb]', lip: 'bg-[#1084df]', icon: Car },
   entertainment: { color: '#01b84f', bg: 'bg-[#01b84f]', lip: 'bg-[#00943e]', icon: Film },
   'rent & utilities': { color: '#ff7303', bg: 'bg-[#ff7303]', lip: 'bg-[#d95f00]', icon: Home },
+  food: { color: '#f43f5e', bg: 'bg-[#f43f5e]', lip: 'bg-[#e11d48]', icon: Utensils },
+  other: { color: '#64748b', bg: 'bg-[#64748b]', lip: 'bg-[#475569]', icon: Tag },
 }
 
 function ChartTooltip({ active, payload, accentColor }) {
